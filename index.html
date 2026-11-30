@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>朔历 ShuoCalendar — 原生 macOS 农历与日程待办日历</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --subtle: rgba(0, 0, 0, 0.035);
+      --border: rgba(0, 0, 0, 0.08);
+      --text: #18181B;
+      --muted: #5B5E66;
+      --accent: #D44438;
+      --accent-soft: rgba(212, 68, 56, 0.12);
+      --jade: #13845E;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111216;
+        --surface: #191B21;
+        --subtle: rgba(255, 255, 255, 0.045);
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #F4F4F6;
+        --muted: #A1A5B0;
+        --accent: #F06659;
+        --accent-soft: rgba(240, 102, 89, 0.18);
+        --jade: #45D19E;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .hero img {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.18));
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 560px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .badge.accent {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <img src="./icon.png" alt="朔历 ShuoCalendar App Icon" />
+      <h1>朔历 · ShuoCalendar</h1>
+      <p>一款兼具东方历法诗意与现代 macOS 工艺的原生 SwiftUI 日历与待办应用。常驻顶部菜单栏秒查农历、二十四节气与动态法定调休，一屏掌控日程与待办。</p>
+      <div class="badges">
+        <span class="badge accent">macOS 15+ 原生 SwiftUI</span>
+        <span class="badge">高精度农历与二十四节气</span>
+        <span class="badge">动态法定节假日与调休</span>
+        <span class="badge">零数据上传 · 本地优先</span>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="./support.html">技术支持与常见问题</a>
+        <a class="btn" href="./privacy.html">隐私政策 / Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>顶部菜单栏秒查</h3>
+        <p>自定义菜单栏显示公历、星期或农历；一键展开精致弹窗，轻扫切换月份、查看当日日程、勾选待办并直接速记。</p>
+      </div>
+      <div class="card">
+        <h3>天文节气与真实月相</h3>
+        <p>精准计算任意年份的二十四节气、农历闰月与干支四柱，实时渲染随日期平滑流转的立体月相球体。</p>
+      </div>
+      <div class="card">
+        <h3>动态节假日与拼假攻略</h3>
+        <p>实时同步国务院最新放假与调休数据并自动缓存，支持多镜像容错与自定义源，实时计算最优拼假方案。</p>
+      </div>
+      <div class="card">
+        <h3>自然语言速记与联动</h3>
+        <p>按 ⌘K 输入自然语言即时创建日程或待办；支持触控板滑屏翻页、本地提醒通知、开机自启动与系统 EventKit 同步。</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 ShuoCalendar（朔历）. Built natively for macOS.</p>
+    </footer>
+  </main>
+</body>
+</html>

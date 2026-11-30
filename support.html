@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技术支持与常见问题 / Support — 朔历 ShuoCalendar</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --subtle: rgba(0, 0, 0, 0.035);
+      --border: rgba(0, 0, 0, 0.08);
+      --text: #18181B;
+      --muted: #5B5E66;
+      --accent: #D44438;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111216;
+        --surface: #191B21;
+        --subtle: rgba(255, 255, 255, 0.045);
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #F4F4F6;
+        --muted: #A1A5B0;
+        --accent: #F06659;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 72px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand img { width: 32px; height: 32px; }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      margin-left: 16px;
+    }
+    .nav a:hover { color: var(--accent); }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    h2 { margin: 0 0 14px; font-size: 17.5px; }
+    .faq-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .faq-q { font-weight: 600; font-size: 14.5px; margin-bottom: 4px; color: var(--text); }
+    .faq-a { font-size: 14px; color: var(--muted); margin: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: rgba(127, 127, 127, 0.12);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    a { color: var(--accent); }
+    footer { text-align: center; margin-top: 40px; font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="朔历" />
+        <span>朔历 · ShuoCalendar</span>
+      </a>
+      <nav class="nav">
+        <a href="./index.html">首页</a>
+        <a href="./privacy.html">隐私政策</a>
+      </nav>
+    </header>
+
+    <h1>技术支持与常见问题 / Support</h1>
+    <p class="lead">感谢使用朔历（ShuoCalendar）。以下是常用操作说明与常见问题解答。</p>
+
+    <section class="card">
+      <h2>常见问题（FAQ）</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">1. 中国法定节假日和调休数据是如何更新的？</div>
+        <p class="faq-a">朔历不内置硬编码节假日，启动时会自动通过多镜像公开 JSON 源动态拉取国务院最新放假与调休数据并缓存至本机。您也可以在「偏好设置（⌘,）→ 中国节假日动态数据源」中点击「立即更新」，或填入自定义的 <code>{year}.json</code> 订阅地址。</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">2. 如何同步苹果系统「日历」与「提醒事项」？</div>
+        <p class="faq-a">打开「偏好设置（⌘,）→ 系统集成与提醒」，开启「读取系统日历」或「读取系统提醒事项」开关并允许 macOS 授权即可。若之前误点拒绝，请前往「系统设置 → 隐私与安全性 → 日历 / 提醒事项」中重新勾选「朔历」。</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">3. 触控板和鼠标滚轮如何快速翻页？</div>
+        <p class="faq-a">在月视图与菜单栏弹窗中，双指上下/左右滑动或滚动鼠标滚轮均可切换月份；在周视图与日视图中，纵向滚动用于浏览 24 小时时间轴，双指左右滑动、横向滚轮或按住 <code>Shift + 滚轮</code> 可丝滑切换上/下一周或上/下一天。</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">4. 关闭主窗口后应用还在运行吗？</div>
+        <p class="faq-a">是的。关闭主窗口后「朔历」会保持轻量化常驻顶部菜单栏，方便您随时速查农历与节假日；点击菜单栏弹窗右上角的展开图标即可随时唤回主窗口。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>常用快捷键与自然语言速记</h2>
+      <table>
+        <thead>
+          <tr><th>快捷键 / 指令</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>⌘1</kbd> ~ <kbd>⌘5</kbd></td><td>快速切换 月 / 周 / 日 / 假期年览 / 待办清单</td></tr>
+          <tr><td><kbd>⌘K</kbd></td><td>呼出自然语言速记浮窗（如：<code>明天 14:30 设计评审 #工作 @会议室A</code>）</td></tr>
+          <tr><td><kbd>⌘N</kbd></td><td>新建日程</td></tr>
+          <tr><td><kbd>⌘T</kbd></td><td>立即回到今天</td></tr>
+          <tr><td><kbd>⌘[</kbd> / <kbd>⌘]</kbd></td><td>切换上一周期 / 下一周期</td></tr>
+          <tr><td><kbd>⌥⌘S</kbd> / <kbd>⌥⌘I</kbd></td><td>显示或隐藏左侧栏 / 右侧详情栏</td></tr>
+          <tr><td><kbd>⌘,</kbd></td><td>打开偏好设置</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>联系支持 / Contact Support</h2>
+      <p class="faq-a">如果您遇到任何问题、建议新功能或需要协助，欢迎发送邮件至 <a href="mailto:zorroxlab@gmail.com">zorroxlab@gmail.com</a>，我们通常会在 2 个工作日内回复。</p>
+      <p class="faq-a" style="margin-top: 8px;">For bug reports, feature requests, or support inquiries, please email <a href="mailto:zorroxlab@gmail.com">zorroxlab@gmail.com</a>.</p>
+    </section>
+
+    <footer>
+      <p><a href="./privacy.html">隐私政策 / Privacy Policy</a> · © 2026 ShuoCalendar</p>
+    </footer>
+  </main>
+</body>
+</html>

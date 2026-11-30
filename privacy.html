@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 / Privacy Policy — 朔历 ShuoCalendar</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --border: rgba(0, 0, 0, 0.08);
+      --text: #18181B;
+      --muted: #5B5E66;
+      --accent: #D44438;
+      --jade: #13845E;
+      --jade-bg: rgba(19, 132, 94, 0.11);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111216;
+        --surface: #191B21;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #F4F4F6;
+        --muted: #A1A5B0;
+        --accent: #F06659;
+        --jade: #45D19E;
+        --jade-bg: rgba(69, 209, 158, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 72px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand img { width: 32px; height: 32px; }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      margin-left: 16px;
+    }
+    .nav a:hover { color: var(--accent); }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--jade);
+      background: var(--jade-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+    }
+    h2 { margin: 0 0 14px; font-size: 18px; }
+    h3 { margin: 18px 0 6px; font-size: 15px; }
+    p, li { font-size: 14.5px; color: var(--muted); }
+    strong { color: var(--text); }
+    ul { padding-left: 20px; margin: 6px 0 12px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: rgba(127, 127, 127, 0.12);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+    a { color: var(--accent); }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="朔历" />
+        <span>朔历 · ShuoCalendar</span>
+      </a>
+      <nav class="nav">
+        <a href="./index.html">首页</a>
+        <a href="./support.html">技术支持</a>
+      </nav>
+    </header>
+
+    <span class="pill">Data Not Collected · 零个人数据收集</span>
+    <h1>隐私政策 / Privacy Policy</h1>
+    <p class="meta">生效日期 / Effective Date: 2026-12-01</p>
+
+    <section class="card">
+      <h2>中文版</h2>
+      <p><strong>朔历（ShuoCalendar）</strong> 高度重视并尊重您的个人隐私。本应用坚持「本地优先、零个人数据上传」原则：</p>
+
+      <h3>1. 我们不收集任何个人数据</h3>
+      <ul>
+        <li>朔历不包含任何第三方统计 SDK、广告框架或行为追踪代码，也无需注册或登录账号。</li>
+        <li>我们不会收集、上传、出售或与任何第三方共享您的日程、待办事项、设备标识或使用习惯。</li>
+        <li>本应用仅会发起<strong>匿名的只读 HTTPS GET 请求</strong>，用于从公开数据源（或您在偏好设置中自定义的 URL）拉取中国法定节假日与调休公开 JSON 数据；该请求不携带任何用户或设备身份信息，结果仅缓存在您的本机沙盒内。</li>
+      </ul>
+
+      <h3>2. 纯本地沙盒存储</h3>
+      <p>您在朔历中创建的全部日程、待办事项及个性化偏好设置，均仅保存在您 Mac 设备的 macOS App Sandbox 本地目录中，完全由您个人掌控。</p>
+
+      <h3>3. 系统日历与提醒事项访问权限（可选）</h3>
+      <p>仅当您在「偏好设置」或侧边栏主动开启同步开关时，应用才会通过苹果官方 <code>EventKit</code> 框架请求访问系统日历或提醒事项。所读取的数据仅在本机内存中展示，绝不离开您的 Mac。您可随时在「系统设置 → 隐私与安全性」中撤回授权。</p>
+
+      <h3>4. 本地系统通知与开机自启动（可选）</h3>
+      <p>提醒通知完全通过苹果官方 <code>UserNotifications</code> 在本机离线调度，不经过任何远程推送服务器；开机自启动基于原生 <code>SMAppService</code> 实现，您可随时在偏好设置或系统「登录项」中管理。</p>
+
+      <h3>5. 联系我们</h3>
+      <p>如对本隐私政策有任何疑问，请访问 <a href="./support.html">技术支持页面</a> 或发送邮件至 <a href="mailto:zorroxlab@gmail.com">zorroxlab@gmail.com</a>。</p>
+    </section>
+
+    <section class="card">
+      <h2>English Version</h2>
+      <p><strong>ShuoCalendar (朔历)</strong> respects your privacy and is built as a local-first macOS application:</p>
+
+      <h3>1. No Personal Data Collection</h3>
+      <ul>
+        <li>ShuoCalendar does not collect, transmit, store on external servers, or share any personal data, analytics, diagnostics, or advertising identifiers.</li>
+        <li>The app contains no third-party tracking SDKs and requires no account login.</li>
+        <li>The only outbound network request is an <strong>anonymous read-only HTTPS GET</strong> to fetch public Chinese statutory holiday JSON schedules (or a user-configured JSON URL), containing zero user or device identifiers and cached strictly on-device.</li>
+      </ul>
+
+      <h3>2. On-Device Sandboxed Storage</h3>
+      <p>All schedules, to-dos, and preferences created in ShuoCalendar are stored exclusively inside your Mac's macOS App Sandbox container.</p>
+
+      <h3>3. Optional Calendar &amp; Reminders Sync (EventKit)</h3>
+      <p>Access to macOS Calendar and Reminders via Apple's <code>EventKit</code> framework is optional and only requested when you explicitly enable sync. Data read from EventKit stays strictly in local memory on your Mac and can be revoked anytime in <strong>System Settings → Privacy &amp; Security</strong>.</p>
+
+      <h3>4. Local Notifications &amp; Launch at Login</h3>
+      <p>Reminders are scheduled locally via Apple's <code>UserNotifications</code> without remote push servers. Launch-at-login uses native <code>SMAppService</code> and can be toggled at any time.</p>
+
+      <h3>5. Contact</h3>
+      <p>For privacy inquiries, please visit our <a href="./support.html">Support Page</a> or email <a href="mailto:zorroxlab@gmail.com">zorroxlab@gmail.com</a>.</p>
+    </section>
+
+    <footer>
+      <p>© 2026 ShuoCalendar. All rights reserved.</p>
+    </footer>
+  </main>
+</body>
+</html>
